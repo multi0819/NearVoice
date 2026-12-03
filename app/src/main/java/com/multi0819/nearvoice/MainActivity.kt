@@ -39,7 +39,6 @@ class MainActivity:Activity(){
   Ui.weighted(actions,Ui.coloredButton(this,"설정",android.graphics.Color.rgb(46,78,113),android.graphics.Color.rgb(225,237,252)){settings()})
   header.addView(actions);c.addView(header);c.addView(Ui.space(this,18))
   warningsView=Ui.label(this,"",13f,android.graphics.Color.rgb(255,184,107));c.addView(warningsView)
-  if(state.enabled&&!LocationService.running&&state.reservations.any{it.enabled&&it.trigger!="TIME"})c.addView(Ui.button(this,"위치 감지 다시 시작"){if(checkPermissions()){try{LocationService.start(this);updateStatus()}catch(e:RuntimeException){toast("위치 권한을 확인하세요.")}}})
   c.addView(Ui.label(this,"예약 목록 · ${state.reservations.size}개",18f))
   if(state.reservations.isEmpty())c.addView(Ui.label(this,"목적지나 시간을 등록하면 메시지를 읽어드립니다.",15f,Ui.muted))
   state.reservations.forEach{r->
@@ -98,7 +97,7 @@ class MainActivity:Activity(){
   c.addView(Ui.button(this,"휴대폰 음성 합성 설정"){try{startActivity(Intent("com.android.settings.TTS_SETTINGS"))}catch(_:Exception){startActivity(Intent(Settings.ACTION_SETTINGS))}})
   c.addView(Ui.label(this,Store.prefs(this).getString("watch_status","워치 음성 전송 이력 없음")?:"",13f,Ui.accent))
   val error=Store.prefs(this).getString("error",null);warningsView=Ui.label(this,error?:"",14f,Ui.muted);c.addView(warningsView);if(error!=null){c.addView(Ui.button(this,"안내 지우기"){Store.prefs(this).edit().remove("error").apply();settings()})}
-  c.addView(Ui.label(this,"화면이 꺼져 있어도 위치 감지 중 알림이 표시됩니다. 강제 종료 후에는 앱을 다시 여세요. 재부팅 후 위치 감지는 다시 켜주세요. 무음·방해금지 및 알림 볼륨은 휴대폰 설정을 따릅니다.",13f,Ui.muted))
+  c.addView(Ui.label(this,"화면이 꺼져 있어도 위치 감지 중 알림이 표시됩니다. 무음·방해금지 및 알림 볼륨은 휴대폰 설정을 따릅니다.",13f,Ui.muted))
   c.addView(Ui.label(this,"지도와 주소 검색 시 네트워크를 사용합니다. 메시지와 예약은 이 기기에 저장됩니다. 지도: © OpenStreetMap contributors / Leaflet.",12f,Ui.muted))
  }
  fun pickPlace(initial:Place?,openGoogle:Boolean=false,callback:(Place)->Unit){placeCallback=callback;startActivityForResult(Intent(this,PlacePicker::class.java).putExtra("place",Codec.place(initial)?.toString()).putExtra("open_google",openGoogle),10)}
