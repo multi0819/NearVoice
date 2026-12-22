@@ -36,9 +36,9 @@ jobs:
       - name: Publish install APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.18
-          name: NearVoice v1.0.18
-          body: 목적지에서 멀 때 위치 확인 간격을 늘려 백그라운드 배터리 사용을 줄입니다.
+          tag_name: v1.0.19
+          name: NearVoice v1.0.19
+          body: 기존 예약 날짜 변경 및 예약 시각 위치 확인, 백그라운드 자동 복구를 개선합니다. 기존 앱 위에 설치하고 위치 권한을 항상 허용으로 설정하세요.
           files: |
             NearVoice-phone.apk
             NearVoice-watch.apk

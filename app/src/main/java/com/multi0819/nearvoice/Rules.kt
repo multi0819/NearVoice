@@ -58,6 +58,12 @@ object Rules {
   if("@" in date && date.substringAfter("@") !in alarmTimes(r))return false
   return when(r.repeat){"DATES","ONCE"->d.toString() in r.dates;"WEEKDAYS"->d.dayOfWeek.value in r.weekdays;else->true}
  }
+ // Keep due, not-yet-delivered alarms across independent scheduler reconciliations.
+ fun keepDueAlarm(r:Reservation?,enabled:Boolean,date:String,revision:Long,now:ZonedDateTime):Boolean {
+  if(!canDeliver(r,enabled,"TIME",date,revision)||date.substringBefore("@")!=now.toLocalDate().toString())return false
+  val clock=runCatching{LocalTime.parse(date.substringAfter("@"))}.getOrNull()?:return false
+  return !now.toLocalTime().isBefore(clock)
+ }
  // Metadata eligibility is rechecked together with live date, clock and location before delivery.
  fun deliveryAllowed(r:Reservation?,enabled:Boolean,condition:String,date:String,revision:Long,now:ZonedDateTime,
   distance:Double=Double.NaN,scanActive:Boolean=false,locationFresh:Boolean=false):Boolean {

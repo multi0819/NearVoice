@@ -209,4 +209,23 @@ class RulesTest {
   assertFalse(Rules.deliveryAllowed(r,true,"TIME","2026-10-12@18:00",1,at("2026-10-12T07:02")))
   assertTrue(Rules.deliveryAllowed(r,true,"TIME","2026-10-12@18:00",1,at("2026-10-12T18:00")))
  }
+ @Test fun completedOldCombinedReminderCanBeRebookedWithChangedDate(){
+  val old=Reservation(id="old",trigger="BOTH",dates=setOf("2026-12-18"),time="14:50",revision=10,completed=mutableSetOf("TIME:2026-12-18@14:50"))
+  val updated=Rules.mergeSaved(old.copy(dates=old.dates+"2026-12-22",revision=11),old,true)
+  assertTrue(updated.completed.isEmpty())
+  assertEquals("2026-12-22T14:50+09:00[Asia/Seoul]",Rules.nextTime(updated,at("2026-12-22T14:49")).toString())
+  assertTrue(Rules.keepDueAlarm(updated,true,"2026-12-22@14:50",11,at("2026-12-22T14:50")))
+  assertFalse(Rules.keepDueAlarm(updated,true,"2026-12-22@14:50",10,at("2026-12-22T14:50")))
+  assertFalse(Rules.deliveryAllowed(updated,true,"TIME","2026-12-22@14:50",11,at("2026-12-22T14:50"),20.0,true,false))
+  assertTrue(Rules.deliveryAllowed(updated,true,"TIME","2026-12-22@14:50",11,at("2026-12-22T14:50"),20.0,true,true))
+ }
+ @Test fun otherDueReservationMustSurviveReconcileAtSameMinute(){
+  val r=Reservation(id="second",trigger="TIME",dates=setOf("2026-12-22"),time="14:50",revision=9)
+  val now=at("2026-12-22T14:50")
+  assertNull(Rules.nextTime(r,now))
+  assertTrue(Rules.keepDueAlarm(r,true,"2026-12-22@14:50",9,now))
+  assertFalse(Rules.keepDueAlarm(r,false,"2026-12-22@14:50",9,now))
+  assertFalse(Rules.keepDueAlarm(r.copy(completed=mutableSetOf("TIME:2026-12-22@14:50")),true,"2026-12-22@14:50",9,now))
+  assertFalse(Rules.keepDueAlarm(r,true,"2026-12-22@14:50",9,at("2026-12-23T00:00")))
+ }
 }

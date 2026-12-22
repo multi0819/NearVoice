@@ -22,7 +22,9 @@ class PlaybackService:Service(){
      if(!DeliveryConditions.allowed(c,r,condition,date))return
      Store.complete(c,r.id,condition,date)
     }
-    report(c,r,condition,"자동 읽기 시작 실패 · 시스템 알림 전달");Store.error(c,"자동 읽기를 시작하지 못했습니다. 앱에서 권한을 확인하세요.");Notices.alert(c,r.title,r.message,r.id.hashCode())
+    report(c,r,condition,"자동 읽기 시작 실패 · 시스템 알림 전달");Store.error(c,"자동 음성 재생을 시작하지 못해 알림으로 전달했습니다.")
+    if(Rules.notificationOnly(Store.prefs(c).getBoolean("watch_mode",false),c.getSystemService(PowerManager::class.java).isInteractive,condition=="TEST")||(!r.voice&&r.soundUri==null))Notices.watchAlert(c,r)
+    else Notices.failure(c,r.title,r.message,r.id.hashCode())
    }
   }
   fun test(c:Context,r:Reservation){enqueue(c,r,"TEST",java.time.LocalDate.now().toString())}

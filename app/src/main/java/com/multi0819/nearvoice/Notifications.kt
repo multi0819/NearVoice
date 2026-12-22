@@ -8,6 +8,7 @@ object Notices {
   n.createNotificationChannel(NotificationChannel("playback","메시지 읽기",NotificationManager.IMPORTANCE_LOW))
   n.createNotificationChannel(NotificationChannel("watch_alerts_v1","워치 전달 예약 알림",NotificationManager.IMPORTANCE_DEFAULT).apply{setSound(null,null);enableVibration(true);vibrationPattern=longArrayOf(0,250,150,250)})
   n.createNotificationChannel(NotificationChannel("alerts","예약 및 설정 안내",NotificationManager.IMPORTANCE_DEFAULT).apply{setSound(null,null);enableVibration(false)})
+  n.createNotificationChannel(NotificationChannel("delivery_failure_v19","예약 알림 실패 / 위치 확인",NotificationManager.IMPORTANCE_HIGH).apply{enableVibration(true)})
  }
  fun build(c:Context,channel:String,title:String,message:String,ongoing:Boolean=false):Notification {
   channels(c)
@@ -18,6 +19,7 @@ object Notices {
   return builder.build()
  }
  fun watchAlert(c:Context,r:Reservation){try{c.getSystemService(NotificationManager::class.java).notify(r.id.hashCode(),build(c,"watch_alerts_v1",r.title,r.message))}catch(_:SecurityException){Store.error(c,"워치 전달을 위해 휴대폰 알림 권한을 허용하세요.")}}
+ fun failure(c:Context,title:String,message:String,id:Int){try{c.getSystemService(NotificationManager::class.java).notify(id,build(c,"delivery_failure_v19",title,message))}catch(_:SecurityException){}}
  fun alert(c:Context,title:String,message:String,id:Int=303){try{c.getSystemService(NotificationManager::class.java).notify(id,build(c,"alerts",title,message))}catch(_:SecurityException){}}
 }
 
