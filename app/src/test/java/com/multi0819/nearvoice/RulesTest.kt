@@ -129,6 +129,11 @@ class RulesTest {
   assertFalse(Rules.notificationOnly(true,true,false))
   assertFalse(Rules.notificationOnly(false,false,false))
   assertFalse(Rules.notificationOnly(true,false,true))
+  assertFalse(Rules.notificationOnly(true,false,false,bluetoothMedia=true))
+  assertFalse(Rules.notificationOnly(true,true,false,bluetoothMedia=true))
+  assertFalse(Rules.notificationOnly(true,false,true,bluetoothMedia=true))
+  assertFalse(Rules.notificationOnly(false,false,false,bluetoothMedia=true))
+  assertTrue(Rules.notificationOnly(true,false,false,bluetoothMedia=false))
  }
  @Test fun cachedLocationMustBeRecentAccurateAndNotFromFuture(){
   assertTrue(Rules.locationUsable(120_000_000_000L,11.0))

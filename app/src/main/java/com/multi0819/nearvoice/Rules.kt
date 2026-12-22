@@ -13,7 +13,7 @@ object Rules {
   else->"반경 밖"
  }
  fun locationUsable(ageNanos:Long,accuracy:Double):Boolean = ageNanos in 0L..120_000_000_000L&&accuracy.isFinite()&&accuracy in 0.0..100.0
- fun notificationOnly(watchMode:Boolean,interactive:Boolean,isTest:Boolean):Boolean = watchMode&&!interactive&&!isTest
+ fun notificationOnly(watchMode:Boolean,interactive:Boolean,isTest:Boolean,bluetoothMedia:Boolean=false):Boolean = watchMode&&!interactive&&!isTest&&!bluetoothMedia
  fun alarmTimes(r:Reservation):Set<String> = r.times.ifEmpty{setOf(r.time)}
  fun nextTime(r:Reservation,after:ZonedDateTime):ZonedDateTime? {
   if(!r.enabled || r.trigger=="LOCATION")return null

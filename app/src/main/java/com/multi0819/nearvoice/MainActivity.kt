@@ -113,7 +113,7 @@ class MainActivity:Activity(){
   c.addView(Ui.button(this,"위치 감지 시간대 · ${if(ScanSettings.restricted(this))"제한 ON"else"제한 OFF"}"){scanWindowSettings()})
   val watch=Ui.toggle(this,"워치 모드 · 화면 OFF 시 알림 전달",Store.prefs(this).getBoolean("watch_mode",false));c.addView(watch)
   watch.setOnCheckedChangeListener{_,on->Store.prefs(this).edit().putBoolean("watch_mode",on).apply()}
-  c.addView(Ui.label(this,"화면이 꺼져 있으면 휴대폰 직접 재생을 멈추고 워치 앱으로 메시지를 보냅니다. 워치용 NearVoice를 설치하고 음성 수신 ON을 켜세요. 연결이 없으면 문자 알림으로 전달합니다. Galaxy Wearable에서 NearVoice 알림과 휴대전화 알림 끄기를 켜세요. 워치가 연결되지 않아도 화면 OFF에서는 음성을 읽지 않습니다.",13f,Ui.muted))
+  c.addView(Ui.label(this,"블루투스 미디어 이어셋·스피커가 연결되면 화면이 꺼져도 테스트와 같은 휴대폰 미디어 음성 경로를 우선 사용합니다. 블루투스 미디어 연결이 없고 워치 모드가 켜진 경우 화면 OFF 예약은 워치 앱으로 보냅니다. 워치 연결이 없으면 문자 알림으로 전달합니다.",13f,Ui.muted))
   c.addView(Ui.label(this,"권한과 알림",18f));c.addView(Ui.label(this,"위치: ${if(LocationService.permitted(this))"허용"else"필요"}\n정확한 알람: ${if(TimeScheduler.exactAllowed(this))"허용"else"필요"}",14f,Ui.muted))
   c.addView(Ui.button(this,"백그라운드 위치 권한 설정"){explainBackgroundPermission()});c.addView(Ui.button(this,"필요한 권한 허용"){checkPermissions()});c.addView(Ui.button(this,"앱 권한 / 배터리 설정"){startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:$packageName")))})
   c.addView(Ui.button(this,"한국어 음성 테스트"){PlaybackService.test(this,Reservation(title="음성 테스트",message="니어보이스 음성 알림이 정상적으로 작동합니다."))})

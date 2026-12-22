@@ -36,9 +36,9 @@ jobs:
       - name: Publish install APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.19
-          name: NearVoice v1.0.19
-          body: 기존 예약 날짜 변경 및 예약 시각 위치 확인, 백그라운드 자동 복구를 개선합니다. 기존 앱 위에 설치하고 위치 권한을 항상 허용으로 설정하세요.
+          tag_name: v1.0.20
+          name: NearVoice v1.0.20
+          body: 블루투스 미디어 기기가 연결되어 있을 때 화면 OFF 자동 예약도 테스트와 동일한 미디어 음성 재생 경로를 우선 사용합니다. 블루투스가 없으면 기존 워치 모드가 유지됩니다. 기존 앱 위에 설치하세요.
           files: |
             NearVoice-phone.apk
             NearVoice-watch.apk
